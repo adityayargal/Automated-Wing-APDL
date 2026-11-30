@@ -1,0 +1,5 @@
+desc,flanges,cutout,mass,disp,c_metric,c_node,c_x,c_y,b_stress
+Baseline (Flanges OFF),OFF,Solid,0.05838,0.243618,117.203534,2155,32.0,36.0,nan
+Baseline (Flanges ON),ON,Solid,0.065052,0.215044,109.015436,2555,32.0,36.0,nan
+Circle D=45 X=100 (Flanges OFF),OFF,D=45,0.051748,0.299177,207.023163,372,100.0,70.0,153.002032
+Circle D=45 X=100 (Flanges ON),ON,D=45,0.05842,0.263127,153.316091,9561,100.0,70.0,147.041104

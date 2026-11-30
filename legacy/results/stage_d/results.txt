@@ -1,0 +1,5 @@
+peak_stress        30.257317
+kt_gross         3.025732
+kt_net         2.521443
+kt_peterson_gross         3.085750
+discrepancy_pct         1.945016

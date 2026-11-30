@@ -1,0 +1,22 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Solver working directories and generated outputs (regenerable)
+runs/
+outputs/
+
+# ANSYS binary / scratch files (large, regenerable)
+*.rst
+*.db
+*.esav
+*.full
+*.emat
+*.mntr
+*.stat
+*.DSP
+*.lock
+*.page
+*.tar.zst

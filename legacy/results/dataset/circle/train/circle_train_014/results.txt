@@ -1,0 +1,11 @@
+boundary_stress       250.203376
+boundary_node            1160.
+boundary_node_x        70.350537
+boundary_node_y        46.110182
+constraint_metric       250.203376
+constraint_node            1160.
+constraint_node_x        70.350537
+constraint_node_y        46.110182
+displacement         0.345811
+mass         0.059813
+mass_mesh         0.059813

@@ -1,0 +1,181 @@
+/BATCH
+/COM, ========================================================
+/COM, SWEEP: D=45.0 X=135
+/COM, ========================================================
+
+! ============================================================
+! ONE CONFIGURATION BLOCK
+! ============================================================
+L_WEB       = 200.0000
+H_WEB       = 70.0000
+THICK       = 1.5000
+
+MAT_EX      = 72000.0000
+MAT_NUXY    = 0.3300
+MAT_DENS    = 2.7800E-09
+MAT_YIELD   = 345.0000
+
+LOAD_VAL    = 94.5100
+
+CUT_SHP     = 1
+CUT_X       = 135.0000
+CUT_D       = 45.0000
+CUT_W       = 0.0000
+CUT_H       = 0.0000
+
+ESIZE_GLB   = 2.0000
+ESIZE_CUT   = 1.5000
+! ============================================================
+
+! Geometric bounds validation
+*IF,CUT_SHP,EQ,1,THEN
+  *IF,CUT_D,GE,H_WEB,THEN
+    /COM, *** ERROR ***: CUTOUT DIAMETER EXCEEDS WEB HEIGHT (IMPOSSIBLE GEOMETRY)
+    /EXIT,ALL
+  *ENDIF
+*ENDIF
+*IF,CUT_SHP,EQ,2,THEN
+  *IF,CUT_H,GE,H_WEB,THEN
+    /COM, *** ERROR ***: CUTOUT HEIGHT EXCEEDS WEB HEIGHT (IMPOSSIBLE GEOMETRY)
+    /EXIT,ALL
+  *ENDIF
+*ENDIF
+
+/PREP7
+ET,1,PLANE183
+KEYOPT,1,3,3
+R,1,THICK
+R,2,3.0000
+
+MP,EX,1,MAT_EX
+MP,PRXY,1,MAT_NUXY
+MP,DENS,1,MAT_DENS
+
+RECTNG,0,L_WEB,0,4.0000
+RECTNG,0,L_WEB,4.0000,66.0000
+RECTNG,0,L_WEB,66.0000,70.0000
+CYL4,135.0000,35.0000,22.5000
+ASBA,2,4,,DELETE,DELETE
+AGLUE,ALL
+
+ASEL,S,LOC,Y,0,4.0000
+ASEL,A,LOC,Y,66.0000,70.0000
+AATT,1,2,1,0
+
+ASEL,S,LOC,Y,4.0000,66.0000
+AATT,1,1,1,0
+
+LOCAL,11,1,135.0000,35.0000,0
+CSYS,11
+LSEL,S,LOC,X,22.4900,22.5100
+CM,HOLE_LINES,LINE
+CSYS,0
+LESIZE,HOLE_LINES,1.5000
+ESIZE,ESIZE_GLB
+ALLSEL
+AMESH,ALL
+
+! Clamped vertical edges
+LSEL,S,LOC,X,0
+DL,ALL,,ALL,0
+LSEL,S,LOC,X,L_WEB
+DL,ALL,,ALL,0
+
+! Top edge uniform line load
+LSEL,S,LOC,Y,H_WEB
+SFL,ALL,PRES,LOAD_VAL/3.0000
+
+ALLSEL
+FINISH
+
+/SOLU
+ANTYPE,STATIC
+OUTRES,ALL,ALL
+SOLVE
+FINISH
+
+/POST1
+SET,LAST
+
+! Max displacement
+ALLSEL
+NSORT,U,SUM
+*GET,U_MAX,SORT,0,MAX
+*GET,U_NODE_MAX,SORT,0,IMAX
+
+! Stress extractions
+! 1. Boundary stress (on cutout boundary)
+CMSEL,S,HOLE_LINES
+NSLL,S,1
+NSORT,S,EQV
+*GET,S_VM_CUT_MAX,SORT,0,MAX
+*GET,S_NODE_CUT_MAX,SORT,0,IMAX
+*GET,S_NODE_CUT_X,NODE,S_NODE_CUT_MAX,LOC,X
+*GET,S_NODE_CUT_Y,NODE,S_NODE_CUT_MAX,LOC,Y
+
+! 2. Constraint metric: 30 < x < 170 plus cutout boundary
+NSEL,S,LOC,X,30.001,169.9990
+CMSEL,A,HOLE_LINES
+NSLL,A,1
+NSORT,S,EQV
+*GET,CONSTRAINT_METRIC,SORT,0,MAX
+*GET,C_NODE_MAX,SORT,0,IMAX
+*GET,C_NODE_X,NODE,C_NODE_MAX,LOC,X
+*GET,C_NODE_Y,NODE,C_NODE_MAX,LOC,Y
+
+! Mass calculation
+PI_VAL      = 3.141592653589793
+AREA_CUT    = PI_VAL*(22.5000)*(22.5000)
+VOL_FLANGE  = 2.0*L_WEB*4.0000*3.0000
+AREA_WEB    = (L_WEB*(H_WEB-(2.0*4.0000)))-AREA_CUT
+VOL_WEB     = AREA_WEB*THICK
+MASS_TONNE  = (VOL_FLANGE+VOL_WEB)*MAT_DENS
+MASS_KG     = MASS_TONNE*1000.0
+
+! Mesh element volume sum
+ALLSEL
+ETABLE,EVOL,VOLU
+SSUM
+*GET,V_ELEM_SUM,SSUM,,ITEM,EVOL
+MASS_ELEM_KG = V_ELEM_SUM*MAT_DENS*1000.0
+
+ALLSEL
+*GET,NUM_ELEM,ELEM,0,COUNT
+*GET,NUM_NODE,NODE,0,COUNT
+
+/COM, --- EXTRACTED RESULTS ---
+/COM, Element count:      %NUM_ELEM%
+/COM, Node count:         %NUM_NODE%
+/COM, Max Disp (mm):      %U_MAX% at node %U_NODE_MAX%
+/COM, Boundary SVM (MPa): %S_VM_CUT_MAX% at node %S_NODE_CUT_MAX%
+/COM, Constraint Metric:  %CONSTRAINT_METRIC% at node %C_NODE_MAX%
+/COM, Mass (kg):          %MASS_KG%
+/COM, Mass Mesh (kg):     %MASS_ELEM_KG%
+
+*CFOPEN,results,txt
+*VWRITE,S_VM_CUT_MAX
+('boundary_stress ',F16.6)
+*VWRITE,S_NODE_CUT_MAX
+('boundary_node ',F16.0)
+*VWRITE,S_NODE_CUT_X
+('boundary_node_x ',F16.6)
+*VWRITE,S_NODE_CUT_Y
+('boundary_node_y ',F16.6)
+*VWRITE,CONSTRAINT_METRIC
+('constraint_metric ',F16.6)
+*VWRITE,C_NODE_MAX
+('constraint_node ',F16.0)
+*VWRITE,C_NODE_X
+('constraint_node_x ',F16.6)
+*VWRITE,C_NODE_Y
+('constraint_node_y ',F16.6)
+*VWRITE,U_MAX
+('displacement ',F16.6)
+*VWRITE,MASS_KG
+('mass ',F16.6)
+*VWRITE,MASS_ELEM_KG
+('mass_mesh ',F16.6)
+*CFCLOS
+
+FINISH
+/EXIT,ALL

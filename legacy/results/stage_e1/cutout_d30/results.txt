@@ -1,0 +1,4 @@
+boundary_stress        57.200738
+constraint_metric        75.681375
+displacement         0.147151
+mass         0.055432
