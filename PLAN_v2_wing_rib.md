@@ -1,7 +1,7 @@
 # Plan v2.1: Defensible Wing Rib Study (CS-23 inter-spar rib, shell + buckling)
 
 Status: **v2.1, revised after an independent check of the Gemini spec (section 3).** Approved direction: CS-23 reference, native Windows, uv, GitHub.
-Last updated: 2026-11-30
+Last updated: 2026-11-30 (day 1 complete: see section 13)
 
 Tags used for every parameter:
 - **[REG]** regulation
@@ -97,8 +97,9 @@ Al 2024-T3 sheet: E = 72.4 GPa, ν = 0.33, ρ = 2780 kg/m³ [LIT].
 - **Baseline:**
   - End-flange rivet lines (front and rear spar): UY = UZ = 0.
   - Front spar mid-height node: UX = 0.
-  - Cap-flange rivet lines (flange centre line): UZ = 0. UX, UY and rotations free (conservative: no skin acting as an extra flange).
-- **Sensitivities:** spar lines also restrained in ROTX/ROTY/ROTZ (clamped); cap UZ restraint removed.
+  - Cap-flange rivet lines (flange centre line): **UZ = 0 and ROTX = 0** (continuous skin over equal bays has zero spanwise slope at the rib). UX, UY and the other rotations are free (conservative: no skin acting as an extra flange).
+    - *Day-1 change:* Gemini's "UZ only" lets the one-sided C-rib twist under the eccentric rivet-line load (u_max 14.5 mm, λ₁ 0.86). ROTX-free is kept as the lower-bound sensitivity case.
+- **Sensitivities:** spar lines also restrained in ROTX/ROTY/ROTZ (clamped); cap ROTX restraint removed; cap UZ restraint removed.
 
 **Loads:** running loads applied as nodal forces on the rivet-line nodes, integrated from w(x) (load equilibrium checked, V6).
 
@@ -198,3 +199,26 @@ Al 2024-T3 sheet: E = 72.4 GPa, ν = 0.33, ρ = 2780 kg/m³ [LIT].
 - Isolated rib: skin and spars represented by BCs. Skin shear-flow and torsion load path not modelled.
 - Simplified chordwise and spanwise loads (sensitivity-checked). Cantilever wing assumed (a strut-braced wing gives much lower crushing).
 - Sharp bend corners; no fasteners, fatigue or test validation.
+
+## 13. Progress log
+
+### Day 1 (2026-11-30): done
+- `src/rib_v2/`: reference data, NACA geometry + hole layout/validity rules, derived loads (Schrenk, thin-airfoil chordwise fraction, wing-box crushing), APDL shell generator (SHELL181, static + buckling), case runner with commit-hash stamping.
+- **H1/H3** → [docs/load_derivation.md](docs/load_derivation.md):
+  - f_IS = 0.385; P_IS = 850 N ultimate.
+  - M(η = 0.3) = 36.0 kN·m; crushing 3.32 kN per cap ultimate (1.48 kN limit).
+  - **Crushing ≈ 3.9 × air load.**
+- **V1** mass < 0.01%, **V6** equilibrium exact, **V2** SHELL181 shear buckling +0.96% (2.5 mm) / +2.2% (5 mm) → [docs/verification_day1.md](docs/verification_day1.md).
+- First rib results at limit load, t = 0.8 mm:
+
+  | Configuration | λ₁ | Mass |
+  |---|---|---|
+  | Solid | 1.98 | 0.298 kg |
+  | 3 holes, r_d 0.5 | 1.40 | 0.263 kg |
+  | 2 holes, r_d 0.6 | 1.26 | 0.264 kg |
+
+  λ₁ changes by 0.05% from a 3 mm to a 2 mm mesh. Run time is ~35 s per case.
+- Open issues: SHELL281 edge-load lumping; the web-only σ_vm maximum isn't mesh-converged (7.9%). H4 needs a like-for-like uniform-shear panel.
+
+### Day 2 (next)
+V4, V5 (GCI), V7, H2/H4–H9, BC/load sensitivity (DS-C), test parallel jobs, then DS-A/DS-B generation.

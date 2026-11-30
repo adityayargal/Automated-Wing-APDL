@@ -5,7 +5,7 @@ Automated ANSYS Mechanical APDL pipeline (Python driver) for parametric FE studi
 | Part | Status |
 |---|---|
 | **v1 (legacy)**: 2D plane-stress 200 × 70 mm clamped web with one circular/elliptical hole, 155-case LHS dataset | Complete, **audited, superseded**. Ported from WSL to native Windows. See [docs/AUDIT_legacy.md](docs/AUDIT_legacy.md) and [docs/legacy_errata.md](docs/legacy_errata.md). |
-| **v2**: CS-23 NACA 2412 inter-spar formed rib, shell model, static + eigenvalue buckling, derived air + crushing loads | **Planned**. See [PLAN_v2_wing_rib.md](PLAN_v2_wing_rib.md). |
+| **v2**: CS-23 NACA 2412 inter-spar formed rib, shell model, static + eigenvalue buckling, derived air + crushing loads | **Day 1 done** (model, loads, first verification). See [PLAN_v2_wing_rib.md](PLAN_v2_wing_rib.md), [docs/load_derivation.md](docs/load_derivation.md), [docs/verification_day1.md](docs/verification_day1.md). |
 
 ## Requirements
 
@@ -40,6 +40,18 @@ Expected: FE gross K_t = 3.0257 vs Peterson/Heywood 3.0858 (1.95%). This matches
 **Port verification (2026-11-30, ANSYS 2022 R1, native Windows):**
 - `stage_d` reproduced K_t = 3.025732 exactly (6 s).
 - `stage_reproduce_sweep` (capped web, q = 94.51: D30/X75, D45/X95, D20/X85) reproduced the original WSL-run constraint stresses 275.2115 / 228.3705 / 177.0913 MPa with 0.0000% difference.
+
+## v2 rib model
+
+```powershell
+uv run python -m rib_v2.loads                       # print derived load cases
+uv run python -m rib_v2.run                         # one solid-web case (t = 0.8 mm, LC3 limit), ~35 s
+uv run python -m rib_v2.verify.v2_shear_plate       # V2 shear-buckling benchmark
+uv run python -m rib_v2.docs_gen                    # rebuild docs from data/v2_day1 (+ new runs if present)
+```
+
+In Python: `rib_v2.run.run_case(name, t_web, n_holes, r_d, case="LC3", level="limit")`. Each run writes
+`runs/v2/<name>/results.json` (inputs, derived loads, mass, stresses, λ₁…λ₆, git commit).
 
 ## Legacy v1 scripts (run order of the original study)
 

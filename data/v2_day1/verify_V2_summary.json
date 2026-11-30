@@ -1,0 +1,35 @@
+[
+  {
+    "elem": "SHELL181",
+    "esize": 10.0,
+    "status": true,
+    "lambda_1": 41.55201432,
+    "tau_cr_fe": 41.55201432,
+    "tau_cr_closed": 38.72063092330436,
+    "err_pct": 7.312337968624219,
+    "tau_center_min": 1.0,
+    "tau_center_max": 1.0
+  },
+  {
+    "elem": "SHELL181",
+    "esize": 5.0,
+    "status": true,
+    "lambda_1": 39.58063832,
+    "tau_cr_fe": 39.58063832,
+    "tau_cr_closed": 38.72063092330436,
+    "err_pct": 2.2210572921683274,
+    "tau_center_min": 1.0,
+    "tau_center_max": 1.0
+  },
+  {
+    "elem": "SHELL181",
+    "esize": 2.5,
+    "status": true,
+    "lambda_1": 39.09412367,
+    "tau_cr_fe": 39.09412367,
+    "tau_cr_closed": 38.72063092330436,
+    "err_pct": 0.9645833184780295,
+    "tau_center_min": 1.0,
+    "tau_center_max": 1.0
+  }
+]
