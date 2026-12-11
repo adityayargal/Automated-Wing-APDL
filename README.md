@@ -51,7 +51,7 @@ $env:ANSYS_EXE = "D:\path\to\ANSYS221.exe"
 | 3 | `uv run rib-surrogate` | Trains the surrogate and tests it on unseen ribs | 1.5 min |
 | 4 | `uv run rib-validate` | Compares models, training size, safety and weak spots | 2.5 min |
 | 5 | `uv run rib-figures` | Redraws the result figures | 5 s |
-| 6 | `uv run rib-predict` | Predicts any rib you describe | 3 s |
+| 6 | `uv run rib-predict` | Predicts any rib you describe | 3 s after step 3 |
 
 ### With ANSYS (full rebuild, in order)
 
@@ -76,6 +76,8 @@ Predict a rib, then let ANSYS check the prediction in front of the audience (abo
 ```powershell
 uv run rib-predict --chord 1620 --t 1.016 --holes 3 --dh 0.56 --air 582 --crush 1167 --ansys
 ```
+
+**On a new computer, run `uv run rib-surrogate` beforehand.** Otherwise the first prediction stops to train the model for about 1.5 minutes.
 
 Expected: hinged buckling factor 1.020 predicted, 1.028 from ANSYS. `uv run rib-predict --help` lists the options. It warns you when a rib is outside the trained range.
 
