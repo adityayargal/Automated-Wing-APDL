@@ -1,6 +1,6 @@
 [project]
 name = "automated-wing-apdl"
-version = "0.2.0"
+version = "0.3.0"
 description = "Automated ANSYS MAPDL parametric FE pipeline for wing rib lightening-hole studies (legacy v1 + v2 CS-23 rib)"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -11,6 +11,20 @@ dependencies = [
     "scikit-learn>=1.6",
     "scipy>=1.13",
 ]
+
+[project.scripts]
+rib-loads = "rib_v2.cli:loads"
+rib-plate = "rib_v2.cli:plate"
+rib-nasa = "rib_v2.cli:nasa"
+rib-mesh = "rib_v2.cli:mesh"
+rib-handcalc = "rib_v2.cli:handcalc"
+rib-dataset = "rib_v2.cli:dataset"
+rib-surrogate = "rib_v2.cli:surrogate"
+rib-validate = "rib_v2.cli:validate"
+rib-optimise = "rib_v2.cli:optimise"
+rib-figures = "rib_v2.cli:figures"
+rib-predict = "rib_v2.cli:predict"
+v1 = "rib_v2.cli:v1"
 
 [dependency-groups]
 dev = ["pytest>=8"]

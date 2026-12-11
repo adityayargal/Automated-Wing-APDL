@@ -1,4 +1,4 @@
-"""Figures for the surrogate study (static PNGs in figures/v2_surrogate).  uv run python -m rib_v2.figures_surrogate"""
+"""Figures for the surrogate study (static PNGs in figures/v2_surrogate).  uv run rib-figures"""
 import json
 
 import matplotlib
@@ -103,5 +103,37 @@ def span():
     save(fig, "span_designs.png")
 
 
+def models():
+    V = json.loads((DATA / "validation.json").read_text())["hinged"]
+    fig, axs = plt.subplots(1, 2, figsize=(10, 3.9))
+    ax = axs[0]
+    lc = V["learning_curve"]
+    for key, name, c, m in (("gp_mean_err_pct", "Gaussian process", C["clamped"], "o"),
+                            ("gb_mean_err_pct", "gradient boosting", C["hinged"], "s")):
+        ax.plot([d["runs"] for d in lc], [d[key] for d in lc], "-", marker=m, color=c, lw=2, ms=7, label=name)
+    ax.set_ylim(0, None)
+    style(ax, "ANSYS runs used for training", "mean error on unseen ribs (%)", "How many runs are needed")
+    ax.legend(frameon=False, fontsize=8, labelcolor=INK)
+    ax = axs[1]
+    names = {"gaussian_process": "Gaussian process", "gradient_boosting_tuned": "gradient boosting\n(tuned)", "quadratic_fit": "quadratic fit"}
+    v = [V["models"][k]["unseen_ribs"]["mape_pct"] for k in names]
+    ax.barh(range(3), v, height=0.5, color=C["clamped"])
+    for i, x in enumerate(v):
+        ax.text(x + 0.12, i, f"{x:.1f}%", va="center", color=INK, fontsize=9)
+    ax.set_yticks(range(3), names.values())
+    ax.invert_yaxis()
+    style(ax, "mean error on unseen ribs (%)", "", "Same data, three models")
+    ax.grid(axis="y", visible=False)
+    save(fig, "model_comparison.png")
+
+
+def main():
+    nasa(), parity(), trend(), models()
+    if (DATA / "designs.json").exists():
+        span()
+    else:
+        print("span_designs.png skipped: run `uv run rib-optimise` first")
+
+
 if __name__ == "__main__":
-    nasa(), parity(), trend(), span()
+    main()

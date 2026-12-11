@@ -13,7 +13,7 @@ Superseded: rivet_line_dataset.csv put the load on the flange centre line. That 
 30 thicknesses before buckling, outside the validity of linear buckling. Kept as a sensitivity study only.
 
 Training uses ONE rib size (chord 1500 mm). Test cases use other chords, stiffnesses and load levels.
-    uv run python -m rib_v2.dataset [workers]      (resumes: finished cases are skipped)
+    uv run rib-dataset      (resumes: finished cases are skipped)
 """
 import csv
 import shutil

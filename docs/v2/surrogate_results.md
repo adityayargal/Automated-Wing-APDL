@@ -1,6 +1,6 @@
 # Rib surrogate: method, checks and results
 
-Status 2026-12-11: dataset and surrogate finished. **The span-wise optimisation has not been run**: `rib_v2.optimise` exists but was stopped before it produced results.
+Status 2026-12-11: dataset, surrogate, validation and span optimisation are finished. The [README](../../README.md) has the summary and the presentation guide; this page has the detail.
 
 ## What it predicts
 The rib between the spars (20% and 65% chord) of a NACA 2412 wing, with 0 to 3 circular holes. All inputs are ratios, so one model covers ribs of different size, thickness, stiffness and load.
@@ -51,6 +51,56 @@ A Gaussian process trained on **one** rib size (chord 1500 mm, 280 runs per supp
 
 All metrics: `data/v2_surrogate/surrogate_metrics.json`.
 
+## Validation
+From `uv run rib-validate`, buckling number Λ, ribs with holes. Full output: `data/v2_surrogate/validation.json`.
+
+**Model comparison on unseen ribs (mean / worst error)**
+
+| Model | Hinged | Clamped |
+|---|---|---|
+| Gaussian process | 0.62% / 2.40% | 0.16% / 0.79% |
+| Gradient boosting, tuned by cross-validation | 3.00% / 7.93% | 2.58% / 8.38% |
+| Quadratic fit | 7.42% / 19.55% | 6.41% / 18.46% |
+
+**Training size (mean error on unseen ribs)**
+
+| Runs | GP hinged | GB hinged | GP clamped | GB clamped |
+|---|---|---|---|---|
+| 30 | 4.10% | 10.08% | 3.04% | 11.52% |
+| 60 | 2.49% | 7.29% | 1.56% | 7.54% |
+| 120 | 1.07% | 4.60% | 0.32% | 4.18% |
+| 180 | 0.82% | 3.57% | 0.21% | 2.80% |
+| 240 | 0.62% | 3.20% | 0.16% | 2.32% |
+
+**Safety margin.** The optimiser uses the prediction minus two standard deviations. Over 270 checks per edge condition, that estimate was still above ANSYS 7 times (hinged, worst 1.1%) and 8 times (clamped, worst 1.9%). The nominal 95% band holds 94% of cases.
+
+**Stress tests: data deliberately left out of training (GP, mean / worst error)**
+
+| Left out | Hinged | Clamped |
+|---|---|---|
+| All 2-hole ribs | 6.74% / 19.45% | 9.53% / 22.52% |
+| Crushing share above 0.7 | 1.78% / 7.81% | 2.45% / 10.62% |
+| Holes above 0.5 of depth | 1.99% / 8.81% | 1.54% / 5.10% |
+
+So the model must be trained on every hole count it is used for. It copes better with small steps outside the load and hole-size ranges, but those are still not recommended.
+
+## Lightest ribs along the span
+From `uv run rib-optimise`: two wings (rectangular, and tapered with tip chord 0.6 of root), five stations, two load levels, two edge conditions. Requirement: λ₁ ≥ 1 using the two-standard-deviation low estimate.
+
+- ANSYS re-solved all 80 chosen designs on a finer mesh (3 mm). Mean surrogate error 0.40%, worst 2.74%. Lowest λ₁ is 1.007, so none fails.
+- Highest hole-edge stress is 32 MPa.
+
+| Mass saved by holes (mean, range over 10 ribs) | Standard sheet thickness | Any thickness |
+|---|---|---|
+| Limit load, hinged | 8.8% (-3.2 to 16.9) | -0.7% (-1.5 to 1.3) |
+| Limit load, clamped | 11.1% (2.3 to 16.9) | 2.9% (0.3 to 6.0) |
+| Ultimate load, hinged | 6.3% (-3.9 to 15.2) | -0.8% (-1.6 to 0.8) |
+| Ultimate load, clamped | 6.7% (-3.9 to 15.1) | 1.9% (-0.6 to 3.6) |
+
+Negative means the solid rib is lighter. Plain holes mostly use up the spare strength left by rounding up to a standard sheet thickness. When thickness can be chosen freely, they save little or nothing. Every design: `data/v2_surrogate/designs.json`.
+
+![Designs along the span](../../figures/v2_surrogate/span_designs.png)
+
 ## Effect of holes
 Example at t/h = 0.005. Near the root (75% crushing), three holes of d/h = 0.6 leave about 58% of the solid web's buckling strength. Far outboard (5% crushing) they leave about 40%.
 
@@ -59,7 +109,7 @@ Example at t/h = 0.005. Near the root (75% crushing), three holes of d/h = 0.6 l
 ## Limits
 - Valid only for this airfoil, these spar positions, circular unflanged holes at mid-depth, and the ranges above.
 - Transfer across size, stiffness and load follows from dimensional analysis. What the model learns is the effect of holes, thickness ratio, flange ratio and load mix.
-- Linear buckling only: no imperfections, post-buckling, fatigue or fasteners.
+- Linear buckling only: no imperfections, post-buckling, fatigue or fasteners. The optimised ribs sit just above λ₁ = 1, so a real design needs extra margin.
 - Web thickness, rib spacing, spar positions, flange width and the 250 MPa cover stress are typical values that still need a proper source. Material strengths are typical values, not design allowables.
 
 ## Sources

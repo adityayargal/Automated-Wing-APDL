@@ -1,5 +1,7 @@
 # Project guide: wing rib loads, boundary conditions, FE concepts and roadmap
 
+> **Update (2026-12-11):** this document describes the day-1 model, which put the load on the flange rivet line. The final model loads the web in its own plane and solves both hinged and clamped edges. See the [README](../../README.md) and [results](../v2/surrogate_results.md).
+
 A self-contained explanation of everything this project relies on. Read it top to bottom once, then use it as a reference.
 Notation: N, mm, MPa (N/mm²). "FE" = finite element.
 

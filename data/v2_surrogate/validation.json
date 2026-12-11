@@ -1,0 +1,242 @@
+{
+ "hinged": {
+  "gradient_boosting_settings": {
+   "learning_rate": 0.03,
+   "max_depth": 3,
+   "n_estimators": 1200,
+   "subsample": 0.6
+  },
+  "models": {
+   "gaussian_process": {
+    "cv5": {
+     "n": 240,
+     "mape_pct": 0.8,
+     "median_pct": 0.56,
+     "p95_pct": 2.53,
+     "max_pct": 4.75,
+     "r2_log": 0.99908
+    },
+    "unseen_ribs": {
+     "n": 30,
+     "mape_pct": 0.62,
+     "median_pct": 0.4,
+     "p95_pct": 2.1,
+     "max_pct": 2.4,
+     "r2_log": 0.99952
+    }
+   },
+   "gradient_boosting_tuned": {
+    "cv5": {
+     "n": 240,
+     "mape_pct": 3.3,
+     "median_pct": 2.76,
+     "p95_pct": 8.24,
+     "max_pct": 14.61,
+     "r2_log": 0.98709
+    },
+    "unseen_ribs": {
+     "n": 30,
+     "mape_pct": 3.0,
+     "median_pct": 2.74,
+     "p95_pct": 7.76,
+     "max_pct": 7.93,
+     "r2_log": 0.99197
+    }
+   },
+   "quadratic_fit": {
+    "cv5": {
+     "n": 240,
+     "mape_pct": 6.5,
+     "median_pct": 5.24,
+     "p95_pct": 17.05,
+     "max_pct": 26.45,
+     "r2_log": 0.94665
+    },
+    "unseen_ribs": {
+     "n": 30,
+     "mape_pct": 7.42,
+     "median_pct": 6.84,
+     "p95_pct": 17.01,
+     "max_pct": 19.55,
+     "r2_log": 0.95192
+    }
+   }
+  },
+  "learning_curve": [
+   {
+    "runs": 30,
+    "gp_mean_err_pct": 4.1,
+    "gb_mean_err_pct": 10.08
+   },
+   {
+    "runs": 60,
+    "gp_mean_err_pct": 2.49,
+    "gb_mean_err_pct": 7.29
+   },
+   {
+    "runs": 120,
+    "gp_mean_err_pct": 1.07,
+    "gb_mean_err_pct": 4.6
+   },
+   {
+    "runs": 180,
+    "gp_mean_err_pct": 0.82,
+    "gb_mean_err_pct": 3.57
+   },
+   {
+    "runs": 240,
+    "gp_mean_err_pct": 0.62,
+    "gb_mean_err_pct": 3.2
+   }
+  ],
+  "safety": {
+   "cases": 270,
+   "inside_95_band_pct": 93.7,
+   "two_sigma_estimate_unsafe_cases": 7,
+   "worst_unsafe_overestimate_pct": 1.08
+  },
+  "stress_tests": {
+   "never saw 2-hole ribs": {
+    "n": 90,
+    "gp_mean_pct": 6.74,
+    "gp_worst_pct": 19.45,
+    "gb_mean_pct": 13.54,
+    "gb_worst_pct": 55.72
+   },
+   "never saw load mix phi > 0.7": {
+    "n": 65,
+    "gp_mean_pct": 1.78,
+    "gp_worst_pct": 7.81,
+    "gb_mean_pct": 22.91,
+    "gb_worst_pct": 46.61
+   },
+   "never saw holes d/h > 0.5": {
+    "n": 68,
+    "gp_mean_pct": 1.99,
+    "gp_worst_pct": 8.81,
+    "gb_mean_pct": 8.76,
+    "gb_worst_pct": 29.48
+   }
+  }
+ },
+ "clamped": {
+  "gradient_boosting_settings": {
+   "learning_rate": 0.03,
+   "max_depth": 4,
+   "n_estimators": 1200,
+   "subsample": 0.6
+  },
+  "models": {
+   "gaussian_process": {
+    "cv5": {
+     "n": 240,
+     "mape_pct": 0.28,
+     "median_pct": 0.19,
+     "p95_pct": 0.84,
+     "max_pct": 2.82,
+     "r2_log": 0.99966
+    },
+    "unseen_ribs": {
+     "n": 30,
+     "mape_pct": 0.16,
+     "median_pct": 0.12,
+     "p95_pct": 0.44,
+     "max_pct": 0.79,
+     "r2_log": 0.9999
+    }
+   },
+   "gradient_boosting_tuned": {
+    "cv5": {
+     "n": 240,
+     "mape_pct": 3.22,
+     "median_pct": 2.45,
+     "p95_pct": 8.85,
+     "max_pct": 18.1,
+     "r2_log": 0.97113
+    },
+    "unseen_ribs": {
+     "n": 30,
+     "mape_pct": 2.58,
+     "median_pct": 2.11,
+     "p95_pct": 5.8,
+     "max_pct": 8.38,
+     "r2_log": 0.98101
+    }
+   },
+   "quadratic_fit": {
+    "cv5": {
+     "n": 240,
+     "mape_pct": 5.57,
+     "median_pct": 4.65,
+     "p95_pct": 13.72,
+     "max_pct": 26.88,
+     "r2_log": 0.91418
+    },
+    "unseen_ribs": {
+     "n": 30,
+     "mape_pct": 6.41,
+     "median_pct": 4.8,
+     "p95_pct": 16.29,
+     "max_pct": 18.46,
+     "r2_log": 0.87395
+    }
+   }
+  },
+  "learning_curve": [
+   {
+    "runs": 30,
+    "gp_mean_err_pct": 3.04,
+    "gb_mean_err_pct": 11.52
+   },
+   {
+    "runs": 60,
+    "gp_mean_err_pct": 1.56,
+    "gb_mean_err_pct": 7.54
+   },
+   {
+    "runs": 120,
+    "gp_mean_err_pct": 0.32,
+    "gb_mean_err_pct": 4.18
+   },
+   {
+    "runs": 180,
+    "gp_mean_err_pct": 0.21,
+    "gb_mean_err_pct": 2.8
+   },
+   {
+    "runs": 240,
+    "gp_mean_err_pct": 0.16,
+    "gb_mean_err_pct": 2.32
+   }
+  ],
+  "safety": {
+   "cases": 270,
+   "inside_95_band_pct": 94.1,
+   "two_sigma_estimate_unsafe_cases": 8,
+   "worst_unsafe_overestimate_pct": 1.93
+  },
+  "stress_tests": {
+   "never saw 2-hole ribs": {
+    "n": 90,
+    "gp_mean_pct": 9.53,
+    "gp_worst_pct": 22.52,
+    "gb_mean_pct": 26.68,
+    "gb_worst_pct": 78.57
+   },
+   "never saw load mix phi > 0.7": {
+    "n": 65,
+    "gp_mean_pct": 2.45,
+    "gp_worst_pct": 10.62,
+    "gb_mean_pct": 21.46,
+    "gb_worst_pct": 53.47
+   },
+   "never saw holes d/h > 0.5": {
+    "n": 68,
+    "gp_mean_pct": 1.54,
+    "gp_worst_pct": 5.1,
+    "gb_mean_pct": 11.23,
+    "gb_worst_pct": 24.65
+   }
+  }
+ }
+}

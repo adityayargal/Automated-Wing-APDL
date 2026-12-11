@@ -3,7 +3,7 @@
 Design variables: number of holes (0-3), d/h (0.20-0.60), web thickness (standard sheet gauges, or continuous).
 Requirements at the chosen load level (surrogate used conservatively, 2 sigma):
     lambda1 >= 1  (no buckling)   and, at limit load, hole-edge von Mises <= Fty (typical value, see reference.py)
-    uv run python -m rib_v2.optimise
+    uv run rib-optimise
 """
 import json
 

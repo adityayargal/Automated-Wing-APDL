@@ -4,7 +4,7 @@ Long rectangular plate (length L between spars, height h) squeezed across h, end
   hinged long edges:   sigma_cr = pi^2 D / (t h^2) (1 + (h/L)^2)^2
   clamped long edges:  sigma_cr = pi^2 D / (t h^2) (4 + 2 (h/L)^2 + 0.75 (h/L)^4), one-term energy solution
 The rib is deepest at about 30% chord, so the closed form is evaluated at the mean depth and at the maximum depth.
-    uv run python -m rib_v2.verify.hand_crush
+    uv run rib-handcalc
 """
 import json
 import math

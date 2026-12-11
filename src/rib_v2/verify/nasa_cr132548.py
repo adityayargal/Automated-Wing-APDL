@@ -4,7 +4,7 @@ Clamped 10 x 10 x 0.063 in aluminium plate, central circular hole, uniform edge 
 diagonal tension T (lb) of a hinged frame, so T is recovered from the total work (2U = V gamma b), T = V sqrt(2).
 Using the shear reaction of one edge instead is wrong for large holes (edges also carry direct stress).
 NASA numbers: report text, "experimental versus analytical buckling loads". E = 10.2e6 psi: report, specimen section.
-    uv run python -m rib_v2.verify.nasa_cr132548
+    uv run rib-nasa
 """
 import json
 import math

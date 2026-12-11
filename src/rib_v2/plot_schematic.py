@@ -94,7 +94,7 @@ def side_view(ax, ref):
     label(ax, "Lower skin", (xu, lo[np.argmin(abs(lo[:, 0] - xu)), 1]), (xu + 30, -110))
     label(ax, "Upper cap flange (skin riveted here)", (x0 + 335, rib_edge(335, r)[0]), (x0 + 150, 190))
     label(ax, "Lower cap flange", (x0 + 470, rib_edge(470, r)[1]), (x0 + 420, -150))
-    ax.text(x0 + 225, -42, "Web (t = 0.6–1.2 mm)", fontsize=8.5, color=INK, ha="center")
+    ax.text(x0 + 225, -42, "Web (t = 0.5–1.6 mm)", fontsize=8.5, color=INK, ha="center")
     label(ax, "Lightening holes\n(d = r_d × local depth)", (h0.xc + x0, h0.yc - h0.d / 2), (x0 + 110, -160))
     label(ax, "Spar support\nUY = UZ = 0", (x0, rib_edge(0, r)[1] - 30), (x0 - 150, -160))
 
@@ -138,15 +138,15 @@ def section_view(ax):
     ax.add_patch(Rectangle((-30, -h / 2 - 3), 80, 3, color=SKIN))                # lower skin
     for y in (h / 2 - 1, -h / 2 + 1):
         ax.plot([fw / 2, fw / 2], [y - 4, y + 6] if y > 0 else [y - 6, y + 4], color=INK, lw=2.2)  # rivet
-    ax.text(30, h / 2 + 40, "rivet line: UZ = 0, ROTX = 0", fontsize=8, color=BC)
-    ax.text(30, -h / 2 - 42, "rivet line: UZ = 0, ROTX = 0", fontsize=8, color=BC)
-    ax.plot([fw / 2 + 1, 29], [h / 2 + 5, h / 2 + 40], color=BC, lw=0.8)
-    ax.plot([fw / 2 + 1, 29], [-h / 2 - 5, -h / 2 - 38], color=BC, lw=0.8)
+    ax.text(30, h / 2 + 40, "web edge: held sideways (UZ = 0),\nhinged or clamped (ROTX = 0)", fontsize=8, color=BC)
+    ax.text(30, -h / 2 - 50, "web edge: held sideways (UZ = 0),\nhinged or clamped (ROTX = 0)", fontsize=8, color=BC)
+    ax.plot([t + 1, 29], [h / 2 + 5, h / 2 + 40], color=BC, lw=0.8)
+    ax.plot([t + 1, 29], [-h / 2 - 3, -h / 2 - 38], color=BC, lw=0.8)
     label(ax, "Web", (t, 10), (22, 18))
     label(ax, "Cap flange\n15 mm (bent 90°)", (fw - 2, h / 2 - 1), (30, h / 2 - 40))
     label(ax, "Skin (continues to\nneighbouring bays)", (45, h / 2 + 2), (55, h / 2 + 12))
-    ax.add_patch(FancyArrowPatch((fw / 2, h / 2 + 55), (fw / 2, h / 2 + 8), arrowstyle="-|>", mutation_scale=9, color=CRUSH, lw=1.6))
-    ax.add_patch(FancyArrowPatch((fw / 2, -h / 2 - 50), (fw / 2, -h / 2 - 8), arrowstyle="-|>", mutation_scale=9, color=CRUSH, lw=1.6))
+    ax.add_patch(FancyArrowPatch((t / 2, h / 2 + 55), (t / 2, h / 2 + 8), arrowstyle="-|>", mutation_scale=9, color=CRUSH, lw=1.6))
+    ax.add_patch(FancyArrowPatch((t / 2, -h / 2 - 50), (t / 2, -h / 2 - 8), arrowstyle="-|>", mutation_scale=9, color=CRUSH, lw=1.6))
     ax.add_patch(FancyArrowPatch((-12, -5), (-12, 35), arrowstyle="-|>", mutation_scale=9, color=AIR, lw=1.4))
     ax.text(-42, 40, "net air\nload", fontsize=8, color=AIR)
     # axes
@@ -154,7 +154,7 @@ def section_view(ax):
     ax.text(7, -h / 2 + 12, "Z (span)", fontsize=8, color=INK)
     ax.text(-25, -h / 2 + 30, "Y", fontsize=8, color=INK)
     ax.add_patch(FancyArrowPatch((-25, -h / 2 + 15), (-25, -h / 2 + 30), arrowstyle="-|>", mutation_scale=8, color=INK))
-    ax.text(-45, -h / 2 - 115, "One-sided formed C-section.\nLoads enter at the rivet line, 7.5 mm\nfrom the web, so the skin's rotation\nrestraint (ROTX) matters.",
+    ax.text(-45, -h / 2 - 118, "One-sided formed C-section.\nLoads act in the web plane. The real skin\njoint lies between hinged and clamped,\nso both are solved.",
             fontsize=7.5, color=MUTED)
     ax.set_xlim(-50, 110)
     ax.set_ylim(-h / 2 - 120, h / 2 + 75)

@@ -1,5 +1,7 @@
 # Project 101: understanding the wing rib project from the ground up
 
+> **Update (2026-12-11):** this document describes the day-1 model, which put the load on the flange rivet line. The final model loads the web in its own plane and solves both hinged and clamped edges. See the [README](../../README.md) and [results](../v2/surrogate_results.md).
+
 *Exported from the planning discussion (Dec 2026). Companion documents in this repo:*
 [PLAN_v2_wing_rib.md](../plans/PLAN_v2_wing_rib.md) *(plan)*, [PROJECT_GUIDE.md](PROJECT_GUIDE.md) *(loads, boundary conditions, FE concepts)*, [docs/load_derivation.md](../v2/load_derivation.md), [docs/verification_day1.md](../v2/verification_day1.md).
 

@@ -1,7 +1,7 @@
 """Gaussian-process surrogate on dimensionless ratios (one model per support case, hole family and output).
 
 Trained on a single rib size; predicts other chords, thicknesses, stiffnesses and loads through the scaling laws.
-    uv run python -m rib_v2.surrogate      -> data/v2_surrogate/surrogate_metrics.json
+    uv run rib-surrogate      -> data/v2_surrogate/surrogate_metrics.json
 """
 import json
 import warnings

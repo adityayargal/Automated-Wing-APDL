@@ -1,5 +1,5 @@
 """Mesh study for the dataset mesh: three element sizes, GCI (Roache) on Lam and web stress.
-    uv run python -m rib_v2.verify.mesh_check
+    uv run rib-mesh
 """
 import json
 import math

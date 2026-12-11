@@ -37,3 +37,17 @@ def test_reported_accuracy():
     m = json.loads((DATA / "surrogate_metrics.json").read_text())
     for s in SUPPORTS:
         assert m[f"{s}/holes/Lam"]["test_unseen_ribs"]["mape_pct"] < 5
+
+
+def test_designs_confirmed_by_ansys():
+    for d in json.loads((DATA / "designs.json").read_text()):
+        for kind in ("solid", "holed"):
+            assert d["gauge"][kind]["fe_lam"] >= 1
+
+
+def test_commands_exist():
+    import tomllib
+    from importlib import import_module
+    for target in tomllib.loads((REPO_ROOT / "pyproject.toml").read_text())["project"]["scripts"].values():
+        mod, fn = target.split(":")
+        assert callable(getattr(import_module(mod), fn))

@@ -1,5 +1,7 @@
 # Plan v2.1: Defensible Wing Rib Study (CS-23 inter-spar rib, shell + buckling)
 
+> **Update (2026-12-11):** this document describes the day-1 model, which put the load on the flange rivet line. The final model loads the web in its own plane and solves both hinged and clamped edges. See the [README](../../README.md) and [results](../v2/surrogate_results.md).
+
 Status: **v2.1, revised after an independent check of the Gemini spec (section 3).** Approved direction: CS-23 reference, native Windows, uv, GitHub.
 Last updated: 2026-11-30 (day 1 complete: see section 13)
 
