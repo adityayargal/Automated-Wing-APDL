@@ -1,0 +1,110 @@
+[
+ {
+  "esize_mm": 8.0,
+  "d_over_b": 0.0,
+  "T_fe_lb": 4937.7,
+  "T_nasa_analysis_lb": 4954,
+  "T_nasa_test_lb": 5400,
+  "err_vs_analysis_pct": -0.33,
+  "err_vs_test_pct": -8.56
+ },
+ {
+  "esize_mm": 8.0,
+  "d_over_b": 0.2,
+  "T_fe_lb": 3889.0,
+  "T_nasa_analysis_lb": 3940,
+  "T_nasa_test_lb": 4100,
+  "err_vs_analysis_pct": -1.29,
+  "err_vs_test_pct": -5.15
+ },
+ {
+  "esize_mm": 8.0,
+  "d_over_b": 0.4,
+  "T_fe_lb": 2974.6,
+  "T_nasa_analysis_lb": 3014,
+  "T_nasa_test_lb": 2700,
+  "err_vs_analysis_pct": -1.31,
+  "err_vs_test_pct": 10.17
+ },
+ {
+  "esize_mm": 8.0,
+  "d_over_b": 0.6,
+  "T_fe_lb": 2513.2,
+  "T_nasa_analysis_lb": 2482,
+  "T_nasa_test_lb": 2200,
+  "err_vs_analysis_pct": 1.26,
+  "err_vs_test_pct": 14.23
+ },
+ {
+  "esize_mm": 6.0,
+  "d_over_b": 0.0,
+  "T_fe_lb": 4905.7,
+  "T_nasa_analysis_lb": 4954,
+  "T_nasa_test_lb": 5400,
+  "err_vs_analysis_pct": -0.98,
+  "err_vs_test_pct": -9.15
+ },
+ {
+  "esize_mm": 6.0,
+  "d_over_b": 0.2,
+  "T_fe_lb": 3855.6,
+  "T_nasa_analysis_lb": 3940,
+  "T_nasa_test_lb": 4100,
+  "err_vs_analysis_pct": -2.14,
+  "err_vs_test_pct": -5.96
+ },
+ {
+  "esize_mm": 6.0,
+  "d_over_b": 0.4,
+  "T_fe_lb": 2964.8,
+  "T_nasa_analysis_lb": 3014,
+  "T_nasa_test_lb": 2700,
+  "err_vs_analysis_pct": -1.63,
+  "err_vs_test_pct": 9.81
+ },
+ {
+  "esize_mm": 6.0,
+  "d_over_b": 0.6,
+  "T_fe_lb": 2492.6,
+  "T_nasa_analysis_lb": 2482,
+  "T_nasa_test_lb": 2200,
+  "err_vs_analysis_pct": 0.43,
+  "err_vs_test_pct": 13.3
+ },
+ {
+  "esize_mm": 4.0,
+  "d_over_b": 0.0,
+  "T_fe_lb": 4884.1,
+  "T_nasa_analysis_lb": 4954,
+  "T_nasa_test_lb": 5400,
+  "err_vs_analysis_pct": -1.41,
+  "err_vs_test_pct": -9.55
+ },
+ {
+  "esize_mm": 4.0,
+  "d_over_b": 0.2,
+  "T_fe_lb": 3831.3,
+  "T_nasa_analysis_lb": 3940,
+  "T_nasa_test_lb": 4100,
+  "err_vs_analysis_pct": -2.76,
+  "err_vs_test_pct": -6.55
+ },
+ {
+  "esize_mm": 4.0,
+  "d_over_b": 0.4,
+  "T_fe_lb": 2938.4,
+  "T_nasa_analysis_lb": 3014,
+  "T_nasa_test_lb": 2700,
+  "err_vs_analysis_pct": -2.51,
+  "err_vs_test_pct": 8.83
+ },
+ {
+  "esize_mm": 4.0,
+  "d_over_b": 0.6,
+  "T_fe_lb": 2481.1,
+  "T_nasa_analysis_lb": 2482,
+  "T_nasa_test_lb": 2200,
+  "err_vs_analysis_pct": -0.04,
+  "err_vs_test_pct": 12.78
+ }
+]

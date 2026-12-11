@@ -1,7 +1,7 @@
 # Project 101: understanding the wing rib project from the ground up
 
 *Exported from the planning discussion (Dec 2026). Companion documents in this repo:*
-[PLAN_v2_wing_rib.md](PLAN_v2_wing_rib.md) *(plan)*, [PROJECT_GUIDE.md](PROJECT_GUIDE.md) *(loads, boundary conditions, FE concepts)*, [docs/load_derivation.md](docs/load_derivation.md), [docs/verification_day1.md](docs/verification_day1.md).
+[PLAN_v2_wing_rib.md](../plans/PLAN_v2_wing_rib.md) *(plan)*, [PROJECT_GUIDE.md](PROJECT_GUIDE.md) *(loads, boundary conditions, FE concepts)*, [docs/load_derivation.md](../v2/load_derivation.md), [docs/verification_day1.md](../v2/verification_day1.md).
 
 **Contents**
 1. Where the project stands

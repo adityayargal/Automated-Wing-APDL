@@ -1,0 +1,102 @@
+[
+ {
+  "case": 0,
+  "support": "hinged",
+  "n": 0,
+  "rd": 0.0,
+  "phi": 0.75,
+  "Lam_diff_4_vs_2mm_pct": -0.22,
+  "Lam_GCI_4mm_pct": 0.41,
+  "Del_diff_4_vs_2mm_pct": 0.28,
+  "Del_GCI_4mm_pct": 1.21
+ },
+ {
+  "case": 0,
+  "support": "clamped",
+  "n": 0,
+  "rd": 0.0,
+  "phi": 0.75,
+  "Lam_diff_4_vs_2mm_pct": -0.04,
+  "Lam_GCI_4mm_pct": 0.15,
+  "Del_diff_4_vs_2mm_pct": 0.34,
+  "Del_GCI_4mm_pct": 0.53
+ },
+ {
+  "case": 1,
+  "support": "hinged",
+  "n": 2,
+  "rd": 0.6,
+  "phi": 0.75,
+  "Lam_diff_4_vs_2mm_pct": -0.24,
+  "Lam_GCI_4mm_pct": 0.82,
+  "Sig_diff_4_vs_2mm_pct": -0.13,
+  "Sig_GCI_4mm_pct": 1.21,
+  "Del_diff_4_vs_2mm_pct": 0.28,
+  "Del_GCI_4mm_pct": 0.77
+ },
+ {
+  "case": 1,
+  "support": "clamped",
+  "n": 2,
+  "rd": 0.6,
+  "phi": 0.75,
+  "Lam_diff_4_vs_2mm_pct": -0.24,
+  "Lam_GCI_4mm_pct": 0.64,
+  "Sig_diff_4_vs_2mm_pct": -0.13,
+  "Sig_GCI_4mm_pct": 1.88,
+  "Del_diff_4_vs_2mm_pct": 0.32,
+  "Del_GCI_4mm_pct": 0.44
+ },
+ {
+  "case": 2,
+  "support": "hinged",
+  "n": 3,
+  "rd": 0.5,
+  "phi": 0.05,
+  "Lam_diff_4_vs_2mm_pct": -0.22,
+  "Lam_GCI_4mm_pct": 0.66,
+  "Sig_diff_4_vs_2mm_pct": -0.96,
+  "Sig_GCI_4mm_pct": 2.4,
+  "Del_diff_4_vs_2mm_pct": 0.31,
+  "Del_GCI_4mm_pct": 0.65
+ },
+ {
+  "case": 2,
+  "support": "clamped",
+  "n": 3,
+  "rd": 0.5,
+  "phi": 0.05,
+  "Lam_diff_4_vs_2mm_pct": -0.11,
+  "Lam_GCI_4mm_pct": 0.46,
+  "Sig_diff_4_vs_2mm_pct": -0.81,
+  "Sig_GCI_4mm_pct": 1.4,
+  "Del_diff_4_vs_2mm_pct": 0.29,
+  "Del_GCI_4mm_pct": 0.95
+ },
+ {
+  "case": 3,
+  "support": "hinged",
+  "n": 3,
+  "rd": 0.6,
+  "phi": 0.85,
+  "Lam_diff_4_vs_2mm_pct": -0.26,
+  "Lam_GCI_4mm_pct": 1.11,
+  "Sig_diff_4_vs_2mm_pct": -0.15,
+  "Sig_GCI_4mm_pct": 0.71,
+  "Del_diff_4_vs_2mm_pct": 0.35,
+  "Del_GCI_4mm_pct": 0.48
+ },
+ {
+  "case": 3,
+  "support": "clamped",
+  "n": 3,
+  "rd": 0.6,
+  "phi": 0.85,
+  "Lam_diff_4_vs_2mm_pct": -0.38,
+  "Lam_GCI_4mm_pct": 1.29,
+  "Sig_diff_4_vs_2mm_pct": -0.16,
+  "Sig_GCI_4mm_pct": 0.71,
+  "Del_diff_4_vs_2mm_pct": 0.36,
+  "Del_GCI_4mm_pct": 0.47
+ }
+]

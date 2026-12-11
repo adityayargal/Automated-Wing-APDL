@@ -1,11 +1,20 @@
 # Automated-Wing-APDL
 
-Automated ANSYS Mechanical APDL pipeline (Python driver) for parametric FE studies of lightening holes in aircraft wing-rib webs.
+How large can the lightening holes in an aircraft wing rib be before the web buckles? This project answers that with ANSYS runs driven from Python, plus a machine-learning surrogate that predicts new ribs almost instantly.
+
+## Status (2026-12-11)
 
 | Part | Status |
 |---|---|
-| **v1 (legacy)**: 2D plane-stress 200 × 70 mm clamped web with one circular/elliptical hole, 155-case LHS dataset | Complete, **audited, superseded**. Ported from WSL to native Windows. See [docs/AUDIT_legacy.md](docs/AUDIT_legacy.md) and [docs/legacy_errata.md](docs/legacy_errata.md). |
-| **v2**: CS-23 NACA 2412 inter-spar formed rib, shell model, static + eigenvalue buckling, derived air + crushing loads | **Day 1 done** (model, loads, first verification). See [PLAN_v2_wing_rib.md](PLAN_v2_wing_rib.md), [docs/load_derivation.md](docs/load_derivation.md), [docs/verification_day1.md](docs/verification_day1.md). |
+| Rib model (NACA 2412, shell elements, static + buckling) | Done, checked against NASA tests, hand calculations and a mesh study |
+| Dataset: 640 ANSYS runs, hinged and clamped web edge | Done, 0 failures |
+| Surrogate using dimensionless ratios | Done: **0.6% mean error** (2.4% worst) on 30 unseen holed ribs with hinged edges |
+| Lightest rib along the span | **Not run yet** (`rib_v2.optimise`) |
+| v1: 2D rectangular web, 155 cases | Superseded, kept for reference |
+
+**Start here:** [results and limits](docs/v2/surrogate_results.md). Also: [load derivation](docs/v2/load_derivation.md) · [project guide](docs/guide/PROJECT_GUIDE.md) · [background and concepts](docs/guide/project_101.md) · [v2 plan](docs/plans/PLAN_v2_wing_rib.md)
+
+![Unseen ribs](figures/v2_surrogate/parity_unseen_ribs.png)
 
 ## Requirements
 
@@ -41,17 +50,26 @@ Expected: FE gross K_t = 3.0257 vs Peterson/Heywood 3.0858 (1.95%). This matches
 - `stage_d` reproduced K_t = 3.025732 exactly (6 s).
 - `stage_reproduce_sweep` (capped web, q = 94.51: D30/X75, D45/X95, D20/X85) reproduced the original WSL-run constraint stresses 275.2115 / 228.3705 / 177.0913 MPa with 0.0000% difference.
 
-## v2 rib model
+## v2: rib model and surrogate
+
+Retrain and check from the committed data (no ANSYS needed):
 
 ```powershell
-uv run python -m rib_v2.loads                       # print derived load cases
-uv run python -m rib_v2.run                         # one solid-web case (t = 0.8 mm, LC3 limit), ~35 s
-uv run python -m rib_v2.verify.v2_shear_plate       # V2 shear-buckling benchmark
-uv run python -m rib_v2.docs_gen                    # rebuild docs from data/v2_day1 (+ new runs if present)
+uv run pytest tests
+uv run python -m rib_v2.surrogate                   # train, test on unseen ribs
 ```
 
-In Python: `rib_v2.run.run_case(name, t_web, n_holes, r_d, case="LC3", level="limit")`. Each run writes
-`runs/v2/<name>/results.json` (inputs, derived loads, mass, stresses, λ₁…λ₆, git commit).
+With ANSYS:
+
+```powershell
+uv run python -m rib_v2.verify.nasa_cr132548        # compare with NASA plate tests
+uv run python -m rib_v2.verify.mesh_check           # mesh study
+uv run python -m rib_v2.verify.hand_crush           # compare with closed-form crushing
+uv run python -m rib_v2.dataset 5                   # 640 runs, 5 at a time, ~25 min; skips finished cases
+uv run python -m rib_v2.optimise                    # lightest rib along the span (not run yet)
+```
+
+`rib_v2.wing` prints the loads at each span station. `rib_v2.figures_surrogate` redraws the figures (its last one needs the optimiser results). The day-1 single-rib tools are `rib_v2.run`, `rib_v2.loads` and `rib_v2.verify.v2_shear_plate`.
 
 ## Legacy v1 scripts (run order of the original study)
 
@@ -82,11 +100,16 @@ Solver inputs (APDL text) are unchanged.
 ## Repository layout
 
 ```
-PLAN_v2_wing_rib.md        v2 plan (current direction)
-src/apdl_pipeline/         legacy v1 pipeline, ported to native Windows
-legacy/results/            v1 artifacts: .inp, .err, results.txt, CSVs, plots (binaries excluded)
-docs/AUDIT_legacy.md       technical audit of v1
-docs/legacy_errata.md      corrections to numbers in the v1 README/PDF
-docs/legacy/               original v1 README, stage notes, PDF report (unchanged)
-runs/, outputs/            generated, git-ignored
+src/rib_v2/            current work: geometry, loads, ANSYS model, dataset, surrogate, optimiser, verify/
+src/apdl_pipeline/     v1 pipeline; also holds the ANSYS runner and paths that v2 uses
+data/v2_surrogate/     dataset.csv (640 runs), accuracy metrics, NASA, mesh and hand checks
+data/v2_day1/          first single-rib runs
+figures/               plots
+tests/                 checks that run without ANSYS
+docs/v2/               results, load derivation, day-1 verification
+docs/guide/            project guide and background
+docs/plans/            v2 plan, boundary-condition review
+docs/legacy/           v1 audit, corrections, original documents
+legacy/results/        v1 inputs, logs, CSVs, plots
+runs/, outputs/        generated, not in git
 ```

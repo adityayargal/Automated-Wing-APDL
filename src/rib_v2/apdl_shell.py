@@ -29,6 +29,8 @@ class BCSpec:
     spar_clamped: bool = False   # also fix rotations on end-flange rivet lines
     cap_uz: bool = True          # skin restrains cap rivet lines spanwise (UZ = 0)
     cap_rotx: bool = True        # continuous skin over equal bays: zero spanwise slope at the rib (ROTX = 0)
+    load_line: str = "rivet"     # where cap loads and cap restraints act: "rivet" (flange centre line, eccentric)
+                                 # or "web" (web edge line, load in the web plane: classical plate-edge supports)
 
 
 @dataclass
@@ -83,7 +85,8 @@ def generate(ref: Reference, case: CaseSpec, title: str = "RIB V2") -> str:
 
     clamp = "D,ALL,ROTX,0\nD,ALL,ROTY,0\nD,ALL,ROTZ,0\n" if case.bc.spar_clamped else ""
     cap_dofs = (["UZ"] if case.bc.cap_uz else []) + (["ROTX"] if case.bc.cap_rotx else [])
-    cap_uz = ("LSEL,S,LINE,,2\nLSEL,A,LINE,,5\nNSLL,S,1\n" + "".join(f"D,ALL,{d},0\n" for d in cap_dofs)
+    top_line, bot_line = {"rivet": (2, 5), "web": (1, 4)}[case.bc.load_line]
+    cap_uz = (f"LSEL,S,LINE,,{top_line}\nLSEL,A,LINE,,{bot_line}\nNSLL,S,1\n" + "".join(f"D,ALL,{d},0\n" for d in cap_dofs)
               + "ALLSEL\n") if cap_dofs else ""
     has_holes = 1 if case.holes else 0
     lam_writes = "".join(
@@ -202,11 +205,11 @@ D,NUX,UX,0
 FAPPL = 0
 *DO,LN,1,2
   *IF,LN,EQ,1,THEN
-    LSEL,S,LINE,,2
+    LSEL,S,LINE,,{top_line}
     PAIR = PTOP
     SGNC = -1
   *ELSE
-    LSEL,S,LINE,,5
+    LSEL,S,LINE,,{bot_line}
     PAIR = PBOT
     SGNC = 1
   *ENDIF

@@ -1,4 +1,4 @@
-"""Regenerate docs/load_derivation.md and docs/verification_day1.md from code + archived run records.
+"""Regenerate docs/v2/load_derivation.md and docs/v2/verification_day1.md from code + archived run records.
 
 Run records are copied from runs/v2/<case>/results.json into data/v2_day1/ (committed),
 so the documents can be rebuilt without re-solving:  uv run python -m rib_v2.docs_gen
@@ -17,7 +17,7 @@ from rib_v2.loads import (bending_moment_ult_nmm, chordwise_split, dcp, inter_sp
 from rib_v2.reference import Reference
 
 DATA = REPO_ROOT / "data" / "v2_day1"
-DOCS = REPO_ROOT / "docs"
+DOCS = REPO_ROOT / "docs" / "v2"
 DAY1_CASES = ["diag_LC1", "diag_LC2", "diag_LC3", "diag_LC1_rotx", "diag_LC2_rotx", "diag_LC3_rotx",
               "d1_holes3_rd050_t08", "d1_holes2_rd060_t08", "d1_solid_t08_es2"]
 

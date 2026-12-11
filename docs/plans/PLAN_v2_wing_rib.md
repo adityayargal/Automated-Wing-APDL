@@ -204,11 +204,11 @@ Al 2024-T3 sheet: E = 72.4 GPa, ν = 0.33, ρ = 2780 kg/m³ [LIT].
 
 ### Day 1 (2026-11-30): done
 - `src/rib_v2/`: reference data, NACA geometry + hole layout/validity rules, derived loads (Schrenk, thin-airfoil chordwise fraction, wing-box crushing), APDL shell generator (SHELL181, static + buckling), case runner with commit-hash stamping.
-- **H1/H3** → [docs/load_derivation.md](docs/load_derivation.md):
+- **H1/H3** → [docs/load_derivation.md](../v2/load_derivation.md):
   - f_IS = 0.385; P_IS = 850 N ultimate.
   - M(η = 0.3) = 36.0 kN·m; crushing 3.32 kN per cap ultimate (1.48 kN limit).
   - **Crushing ≈ 3.9 × air load.**
-- **V1** mass < 0.01%, **V6** equilibrium exact, **V2** SHELL181 shear buckling +0.96% (2.5 mm) / +2.2% (5 mm) → [docs/verification_day1.md](docs/verification_day1.md).
+- **V1** mass < 0.01%, **V6** equilibrium exact, **V2** SHELL181 shear buckling +0.96% (2.5 mm) / +2.2% (5 mm) → [docs/verification_day1.md](../v2/verification_day1.md).
 - First rib results at limit load, t = 0.8 mm:
 
   | Configuration | λ₁ | Mass |

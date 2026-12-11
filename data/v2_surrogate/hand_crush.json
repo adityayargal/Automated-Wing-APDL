@@ -1,0 +1,18 @@
+[
+ {
+  "support": "hinged",
+  "fe_crushing_load_N": 1028.6,
+  "closed_form_max_depth_N": 861.5,
+  "closed_form_mean_depth_N": 1021.4,
+  "fe_vs_max_depth_pct": 19.4,
+  "fe_vs_mean_depth_pct": 0.7
+ },
+ {
+  "support": "clamped",
+  "fe_crushing_load_N": 3312.7,
+  "closed_form_max_depth_N": 3118.7,
+  "closed_form_mean_depth_N": 3760.2,
+  "fe_vs_max_depth_pct": 6.2,
+  "fe_vs_mean_depth_pct": -11.9
+ }
+]
