@@ -10,6 +10,8 @@
 
 ![The rib model](figures/rib_schematic.png)
 
+**For the team:** [project guide (PDF, 37 pages)](docs/presentation/Wing_Rib_Project_Guide.pdf) explains everything from the basics · [overview slides (PowerPoint, 25 slides)](docs/presentation/Wing_Rib_Project_Explained.pptx) with speaker notes
+
 **Jump to:** [Findings](#key-findings) · [Recreate it](#recreate-the-project) · [Parameters](#important-parameters) · [Results](#results) · [Presentation guide](#presentation-guide) · [Limits](#limits-say-these-before-you-are-asked)
 
 ## Key findings
@@ -276,6 +278,7 @@ tests/                 checks that run without ANSYS
 docs/v2/               detailed results, load derivation, day-1 checks
 docs/guide/            project guide and background reading
 docs/plans/            original plan, boundary-condition review
+docs/presentation/     project guide (PDF) and overview slides (PowerPoint)
 docs/legacy/           version 1: audit, corrections, scripts, original documents
 legacy/results/        version 1 raw results
 ```
