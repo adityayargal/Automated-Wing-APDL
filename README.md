@@ -10,7 +10,7 @@
 
 ![The rib model](figures/rib_schematic.png)
 
-**For the team:** [project guide (PDF, 37 pages)](docs/presentation/Wing_Rib_Project_Guide.pdf) explains everything from the basics · [overview slides (PowerPoint, 25 slides)](docs/presentation/Wing_Rib_Project_Explained.pptx) with speaker notes
+**For the team:** [project guide (PDF, 37 pages)](docs/presentation/Wing_Rib_Project_Guide.pdf) explains everything from the basics · [overview slides (PowerPoint, 25 slides)](docs/presentation/Wing_Rib_Project_Explained.pptx) with speaker notes · [FEM EL submission deck (PowerPoint, 32 slides)](docs/presentation/Wing_Rib_FEM_EL_Presentation.pptx) · [ANSYS plots](docs/presentation/ansys/) · [what each source backs](docs/SOURCES.md)
 
 **Jump to:** [Findings](#key-findings) · [Recreate it](#recreate-the-project) · [Parameters](#important-parameters) · [Results](#results) · [Presentation guide](#presentation-guide) · [Limits](#limits-say-these-before-you-are-asked)
 
@@ -68,6 +68,7 @@ $env:ANSYS_EXE = "D:\path\to\ANSYS221.exe"
 | 7 | `uv run rib-validate` | Validates it | 2.5 min |
 | 8 | `uv run rib-optimise` | Finds the lightest ribs and confirms them in ANSYS | 5 min |
 | 9 | `uv run rib-figures` | Redraws the figures | 5 s |
+| 10 | `uv run rib-ansys-plots` | ANSYS's own plots of the worked example: mesh, stress, deflection, buckling (`docs/presentation/ansys/`) | 1 min |
 
 `rib-mesh` and `rib-dataset` skip cases that are already saved. To truly re-run them, first delete `data/v2_surrogate/mesh_check.csv` or `data/v2_surrogate/dataset.csv`. After a new dataset, also delete `outputs/surrogate.joblib` or run `rib-surrogate` again.
 
@@ -278,7 +279,8 @@ tests/                 checks that run without ANSYS
 docs/v2/               detailed results, load derivation, day-1 checks
 docs/guide/            project guide and background reading
 docs/plans/            original plan, boundary-condition review
-docs/presentation/     project guide (PDF) and overview slides (PowerPoint)
+docs/presentation/     project guide (PDF), overview and FEM EL slides (PowerPoint), ANSYS plots
+docs/SOURCES.md        every source: what was taken from it and where it is used
 docs/legacy/           version 1: audit, corrections, scripts, original documents
 legacy/results/        version 1 raw results
 ```
@@ -286,6 +288,9 @@ legacy/results/        version 1 raw results
 **Read more:** [detailed results](docs/v2/surrogate_results.md) · [load derivation](docs/v2/load_derivation.md) · [project guide](docs/guide/PROJECT_GUIDE.md) · [background and concepts](docs/guide/project_101.md) · [version 1 scripts](docs/legacy/V1_SCRIPTS.md)
 
 ## Sources
+
+Full list, with what each source backs and what is still assumed: [docs/SOURCES.md](docs/SOURCES.md). The crushing (Brazier) load is backed by our own beam-bending derivation and the METU notes only; the Polagangu et al. (NAL) rib paper could not be downloaded and nothing was taken from it.
+
 
 - Grosskurth, White, Galaher, Thomas, *Shear Buckling of Square Perforated Plates*, [NASA CR-132548](https://ntrs.nasa.gov/citations/19750004292)
 - Kuhn, *The Strength and Stiffness of Shear Webs with and without Lightening Holes*, [NACA, June 1942](https://ntrs.nasa.gov/citations/19930093371)

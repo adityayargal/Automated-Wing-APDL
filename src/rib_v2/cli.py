@@ -21,6 +21,12 @@ def nasa():
     nasa_cr132548.main()
 
 
+def ansys_plots():
+    """ANSYS result plots (mesh, stress, deflection, buckling) for the worked example (ANSYS, ~1 min)."""
+    from rib_v2 import ansys_plots as m
+    m.main()
+
+
 def plate():
     """Solid plate in shear vs the textbook formula (ANSYS, ~1 min)."""
     from rib_v2.verify import v2_shear_plate

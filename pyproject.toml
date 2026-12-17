@@ -24,6 +24,7 @@ rib-validate = "rib_v2.cli:validate"
 rib-optimise = "rib_v2.cli:optimise"
 rib-figures = "rib_v2.cli:figures"
 rib-predict = "rib_v2.cli:predict"
+rib-ansys-plots = "rib_v2.cli:ansys_plots"
 v1 = "rib_v2.cli:v1"
 
 [dependency-groups]
